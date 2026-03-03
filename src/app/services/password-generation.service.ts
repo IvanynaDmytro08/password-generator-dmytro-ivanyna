@@ -3,12 +3,13 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, map, delay } from 'rxjs/operators';
 import { ResponsePassword } from '../interfaces/response-password.interface';
+import {environment} from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class PasswordGeneratorService {
   private http = inject(HttpClient);
   private apiUrl = 'https://api.api-ninjas.com/v1/passwordgenerator';
-  private apiKey = 'KpPpdTWFVnx0snj5YxadHxpr50M0Ort4Qvrjemim';
+  private apiKey = environment.apiKey;
 
   public generatePassword(length: number, includeNumbers: boolean, includeSymbols: boolean): Observable<string> {
     if (includeNumbers && includeSymbols) {
