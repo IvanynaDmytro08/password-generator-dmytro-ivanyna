@@ -1,0 +1,22 @@
+<div class="wrapper">
+  <div class="card">
+    <h2 class="title">Історія паролів</h2>
+
+    @if (passwordHistory().length === 0) {
+      <p class="empty-text">Історія порожня</p>
+    } @else {
+      <ul class="history-list">
+        @for (password of passwordHistory(); track password.date) {
+          <li class="history-item">
+            <span class="pass-value">{{ password.value }}</span>
+            <span class="strength" [class]="password.strength.toLowerCase()">
+              {{ password.strength }}
+            </span>
+          </li>
+        }
+      </ul>
+    }
+
+    <a (click)="navigateToPreviousPage()" class="go-back">Перейти до генерації</a>
+  </div>
+</div>
